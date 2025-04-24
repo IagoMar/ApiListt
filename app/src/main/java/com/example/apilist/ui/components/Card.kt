@@ -1,3 +1,4 @@
+// Kotlin - Archivo: src/main/java/com/example/apilist/ui/components/Card.kt
 package com.example.apilist.ui.components
 
 import android.util.Log
@@ -18,7 +19,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,36 +27,39 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
 import com.example.apilist.viewmodel.Screen1ViwModel
-import kotlin.math.log
 
+// Kotlin - Archivo: src/main/java/com/example/apilist/ui/components/Card.kt
 @Composable
-fun InstagramProfile(profileImage: String, name: String, indice: Int, viewModel: Screen1ViwModel,  navController: NavController) {
-    val buttonFollowStats = viewModel.buttonFollow.observeAsState(0)
+fun InstagramProfile(
+    profileImage: String,
+    name: String,
+    indice: Int,
+    viewModel: Screen1ViwModel,
+    navController: NavController
+) {
+    // Se comprueba si el usuario ya está en la lista de favoritos
+    val isFav = viewModel.isFavorite(indice)
 
     Row(
-        Modifier
+        modifier = Modifier
             .fillMaxWidth()
             .background(Color.Black)
             .padding(10.dp)
-            .clickable { viewModel.setIndeDetials(indice)
-                Log.d("CHIVATO","$indice")
+            .clickable {
+                viewModel.setIndeDetials(indice)
                 navController.navigate("pantalla11/$indice")
-
-
             },
         verticalAlignment = Alignment.CenterVertically
-
     ) {
 
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(74.dp) // Un poco más grande que la imagen
+                .size(74.dp)
                 .background(
                     brush = Brush.linearGradient(
                         colors = listOf(
@@ -68,18 +71,15 @@ fun InstagramProfile(profileImage: String, name: String, indice: Int, viewModel:
                     shape = CircleShape
                 )
         ) {
-            Column {
-                // Imagen de perfil
-                Image(
-                    painter = rememberAsyncImagePainter(profileImage),
-                    contentDescription = "Imagen de perfil",
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier
-                        .size(68.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black) // fondo interior negro (modo oscuro)
-                )
-            }
+            Image(
+                painter = rememberAsyncImagePainter(profileImage),
+                contentDescription = "Imagen de perfil",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(68.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black)
+            )
         }
         Spacer(modifier = Modifier.width(10.dp))
         Text(
@@ -93,16 +93,21 @@ fun InstagramProfile(profileImage: String, name: String, indice: Int, viewModel:
         )
 
         Button(
-            onClick = {},
+            onClick = {
+                if (!isFav) {
+                    viewModel.addFavorite(indice)
+                } else {
+                    viewModel.removeFavorite(indice)
+                }
+            },
             shape = RoundedCornerShape(12.dp),
-            colors = if (buttonFollowStats.value == false){ButtonDefaults.buttonColors(containerColor = Color(74, 93, 249))} else {ButtonDefaults.buttonColors(containerColor = Color.DarkGray, contentColor = Color.White)},
+            colors = if (!isFav) {
+                ButtonDefaults.buttonColors(containerColor = Color(74, 93, 249))
+            } else {
+                ButtonDefaults.buttonColors(containerColor = Color.DarkGray, contentColor = Color.White)
+            }
         ) {
-            Text("seguir")
+            Text(if (!isFav) "Seguir" else "Siguiendo")
         }
     }
 }
-
-@Preview(showBackground = true)
-@Composable
-private fun Previeww() {
-    Spacer(Modifier.padding(bottom = 50.dp)) }

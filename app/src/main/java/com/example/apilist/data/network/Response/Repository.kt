@@ -20,6 +20,9 @@ class Repository {
 
     suspend fun isFavorite(characterId: Int) = daoInterface.getCharacterById(characterId)
 
+    suspend fun deleteAllFavorites() = daoInterface.deleteAllCharacters()
+
+
     suspend fun getFavorites() = daoInterface.getAllCharacters()
 }
 

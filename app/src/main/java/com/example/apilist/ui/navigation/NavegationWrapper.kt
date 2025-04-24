@@ -18,10 +18,10 @@ fun NavigationWrapper(navController: NavHostController, viwModel: Screen1ViwMode
             ApiListScreen(viwModel, navController)
         }
         composable(Destinations.Pantalla2.route) {
-            FavoritesScreen(viwModel)
+            FavoritesScreen(viwModel,navController)
         }
         composable(Destinations.Pantalla3.route) {
-            SettingsSc()
+            SettingsSc(myViewModel = viwModel)
         }
         composable(Destinations.Pantalla11("").route) { backStackEntry ->
             val param = backStackEntry.arguments?.getString("myParameter") ?: ""

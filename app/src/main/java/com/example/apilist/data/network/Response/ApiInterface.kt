@@ -1,3 +1,4 @@
+// Kotlin
 package com.example.apilist.data.network.Response
 
 import okhttp3.OkHttpClient
@@ -5,6 +6,7 @@ import retrofit2.Response
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
+import java.util.concurrent.TimeUnit
 
 interface ApiInterface {
 
@@ -13,14 +15,18 @@ interface ApiInterface {
 
     suspend fun getDataForId(characterId: Int): Response<userResponse>
 
-
     companion object {
         private const val BASE_URL = "https://randomuser.me/"
 
         fun create(): ApiInterface {
             val client = OkHttpClient.Builder()
+                // Establece los tiempos de espera deseados
+                .connectTimeout(60, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS)
                 .addInterceptor { chain ->
-                    val request = chain.request().newBuilder()
+                    val request = chain.request()
+                        .newBuilder()
                         .addHeader("User-Agent", "Mozilla/5.0")
                         .build()
                     chain.proceed(request)

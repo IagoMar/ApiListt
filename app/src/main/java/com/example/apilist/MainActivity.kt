@@ -58,7 +58,8 @@ fun MyApp(myViewModel: Screen1ViwModel) {
     val navController = rememberNavController()
 
     Scaffold(bottomBar = {
-        NavigationBar {
+        NavigationBar(            containerColor = Color.Black   // Color de fondo en negro
+        ) {
             items.forEachIndexed { index, item ->
                 NavigationBarItem(
                     selected = item.index == selectedItem,
@@ -70,8 +71,8 @@ fun MyApp(myViewModel: Screen1ViwModel) {
                         navController.navigate(item.route.route)
                     },
                     colors = NavigationBarItemDefaults.colors(
-                        contentColorFor(Color.Black),
-                        unselectedIconColor = Color.Black
+                        contentColorFor(Color.White),
+                        unselectedIconColor = Color.White
                     )
                 )
             }

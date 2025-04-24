@@ -237,7 +237,9 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
             })
 
         Button(
-            onClick = { viwModel.changeStatButoonFollor(index.value) },
+            onClick = { viwModel.changeStatButoonFollor(index.value)
+                viwModel.addFavorite(index.value)
+            },
             shape = RoundedCornerShape(12.dp),
             colors = if (buttonFollowStats.value == false){ButtonDefaults.buttonColors(containerColor = Color(74, 93, 249))} else {ButtonDefaults.buttonColors(containerColor = Color.DarkGray, contentColor = Color.White)},
             modifier = Modifier

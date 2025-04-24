@@ -1,7 +1,9 @@
 // Archivo: src/main/java/com/example/apilist/ui/screens/listApiScreen.kt
 package com.example.apilist.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
 import com.example.apilist.data.network.Response.Result
 import com.example.apilist.ui.components.InstagramProfile
@@ -33,35 +36,36 @@ fun ApiListScreen(myViewModel: Screen1ViwModel, navController: NavController) {
         myViewModel.changeStatButoonFollorFalse()
         myViewModel.getCharacters()
     }
-
-    if (showLoading) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            CircularProgressIndicator(
-                color = MaterialTheme.colorScheme.secondary
-            )
-        }
-    } else {
-        // Se filtra la lista de personajes según el query
-        val filteredCharacters = if (searchQuery.isEmpty()) {
-            characters
+    Box(modifier = Modifier.background(Color.Black)) {
+        if (showLoading) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                CircularProgressIndicator(
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
         } else {
-            characters.filter { it.name.first.contains(searchQuery, ignoreCase = true) }.take(1)
-        }
-        Column {
-            SearchTopBar(query = searchQuery, onQueryChanged = { searchQuery = it })
-            LazyColumn(modifier = Modifier.fillMaxSize()) {
-                itemsIndexed(filteredCharacters) { index, character ->
-                    InstagramProfile(
-                        profileImage = character.picture.medium,
-                        name = character.name.first,
-                        index,
-                        viewModel = myViewModel,
-                        navController = navController
-                    )
+            // Se filtra la lista de personajes según el query
+            val filteredCharacters = if (searchQuery.isEmpty()) {
+                characters
+            } else {
+                characters.filter { it.name.first.contains(searchQuery, ignoreCase = true) }.take(1)
+            }
+            Column {
+                SearchTopBar(query = searchQuery, onQueryChanged = { searchQuery = it })
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    itemsIndexed(filteredCharacters) { index, character ->
+                        InstagramProfile(
+                            profileImage = character.picture.medium,
+                            name = character.name.first,
+                            index,
+                            viewModel = myViewModel,
+                            navController = navController
+                        )
+                    }
                 }
             }
         }

@@ -65,31 +65,73 @@ class Screen1ViwModel : ViewModel() {
         }
     }
 
-    // Función para guardar el personaje en la base de datos al pulsar "seguir"
+    fun isFavorite(position: Int): Boolean {
+        // Comprueba en la lista de favoritos si existe un CharacterEntity con idPosition igual al index
+        return _favorites.value?.any { it.idPosition == position } ?: false
+    }
+
+    // Kotlin - Archivo: src/main/java/com/example/apilist/viewmodel/Screen1ViwModel.kt
     fun addFavorite(position: Int) {
+        val list = _characters.value ?: return
+        if (position !in list.indices) return
+        val result = list[position]
+        val characterEntity = CharacterEntity(
+            idPosition = position,
+            username = result.login.username,
+            name = result.name.title + " " + result.name.last,
+            firstName = result.name.first,
+            age = result.dob.age,
+            nat = result.nat,
+            urlImage = result.picture.medium
+        )
+        // Actualización inmediata del estado local
+        _favorites.value = (_favorites.value ?: emptyList()).toMutableList().apply {
+            if (!any { it.idPosition == position }) add(characterEntity)
+        }
+        // Luego se procede a guardar en la base de datos
         viewModelScope.launch(Dispatchers.IO) {
-            val list = _characters.value ?: return@launch
-            if (position !in list.indices) return@launch
-            val result = list[position]
-            val characterEntity = CharacterEntity(
-                idPosition = position,
-                username = result.login.username,
-                name = result.name.title + " " + result.name.last,
-                firstName = result.name.first,
-                age = result.dob.age,
-                nat = result.nat,
-                urlImage = result.picture.medium
-            )
             try {
                 repository.saveAsFavorite(characterEntity)
-                // Opcional: actualizar la lista de favoritos después de guardar
-                fetchFavorites()
             } catch (e: Exception) {
                 Log.e("addFavorite", e.message ?: "Error al guardar favorito")
             }
         }
     }
 
+    fun removeFavorite(position: Int) {
+        // Se obtiene el favorito a eliminar antes de actualizar la lista local
+        val favorite = _favorites.value?.find { it.idPosition == position }
+        if (favorite != null) {
+            viewModelScope.launch(Dispatchers.IO) {
+                try {
+                    // Se elimina el favorito de la base de datos
+                    repository.deleteFavorite(favorite)
+                    // Posteriormente se actualiza la lista local en el hilo principal
+                    withContext(Dispatchers.Main) {
+                        _favorites.value = (_favorites.value ?: emptyList()).toMutableList().apply {
+                            removeAll { it.idPosition == position }
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.e("removeFavorite", e.message ?: "Error al eliminar favorito")
+                }
+            }
+        }
+    }
+
+
+    fun restoreFollowers() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                repository.deleteAllFavorites()
+                withContext(Dispatchers.Main) {
+                    _favorites.value = emptyList()
+                }
+            } catch (e: Exception) {
+                Log.e("restoreFollowers", e.message ?: "Error al restaurar seguidores")
+            }
+        }
+    }
     // Recupera la lista de favoritos de la base de datos
     fun fetchFavorites() {
         viewModelScope.launch(Dispatchers.IO) {
