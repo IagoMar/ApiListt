@@ -26,13 +26,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.compose.rememberNavController
 import com.example.apilist.ui.navigation.Destinations
+import androidx.compose.ui.Modifier
 import com.example.apilist.ui.navigation.NavigationItem
 import com.example.apilist.ui.navigation.NavigationWrapper
 import com.example.apilist.ui.theme.APIListTheme
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 
 class MainActivity : ComponentActivity() {
-    private val myViewModel: Screen1ViwModel by viewModels()
+    private val myViewModel: Screen1ViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +49,7 @@ class MainActivity : ComponentActivity() {
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
-fun MyApp(myViewModel: Screen1ViwModel) {
+fun MyApp(myViewModel: Screen1ViewModel) {
     var selectedItem: Int by remember { mutableIntStateOf(0) }
     val items = listOf(
         NavigationItem("Home", Icons.Default.Home, Destinations.Pantalla1, 0),
@@ -77,7 +78,7 @@ fun MyApp(myViewModel: Screen1ViwModel) {
                 )
             }
         }
-    }) {
-        NavigationWrapper(navController, myViewModel)
+    }) { innerPadding ->
+        NavigationWrapper(navController, myViewModel, Modifier.padding(innerPadding))
     }
 }

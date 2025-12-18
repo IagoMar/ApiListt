@@ -30,14 +30,13 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import coil.compose.rememberAsyncImagePainter
 import com.example.apilist.ui.components.Lockk
 import com.example.apilist.ui.components.ThinCircle
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 
 
 @Composable
-fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
-    viwModel.getCharacters()
-    val index = viwModel.indexDetails.observeAsState(0)
-    val buttonFollowStats = viwModel.buttonFollow.observeAsState(0)
+fun DetailsScreen(viewModel: Screen1ViewModel, navigateBack: () -> Unit) {
+    val index = viewModel.indexDetails.observeAsState(0)
+    val buttonFollowStats = viewModel.buttonFollow.observeAsState(false)
 
 
     ConstraintLayout(
@@ -97,7 +96,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
                 }
                 .clickable { navigateBack() })
         Text(
-            viwModel.characters.value?.get(index.value)!!.name.first,
+            viewModel.characters.value?.get(index.value)!!.name.first,
             color = Color.White,
             fontWeight = FontWeight.ExtraBold,
             fontSize = 16.sp,
@@ -121,7 +120,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
 
 
         Image(
-            painter = rememberAsyncImagePainter(viwModel.characters.value?.get(index.value)!!.picture.large),
+            painter = rememberAsyncImagePainter(viewModel.characters.value?.get(index.value)!!.picture.large),
             contentDescription = "Imagen de perfil",
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -134,8 +133,8 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
                     end.linkTo(user.end)
                 })
         Text(
-            "${viwModel.characters.value?.get(index.value)!!.name.first} ${
-                viwModel.characters.value?.get(
+            "${viewModel.characters.value?.get(index.value)!!.name.first} ${
+                viewModel.characters.value?.get(
                     index.value
                 )!!.name.last
             }",
@@ -152,7 +151,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
         ////////////////////////////////////////////////////////////////////////////////A
         // PUBLICACIÓN
         Text(
-            "${viwModel.characters.value?.get(index.value)!!.dob.age  / 3}",
+            "${viewModel.characters.value?.get(index.value)!!.dob.age  / 3}",
             color = Color.White,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -176,7 +175,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
         // SEGUIDORES
 
         Text(
-            " ${viwModel.characters.value?.get(index.value)!!.dob.age *5} ",
+            " ${viewModel.characters.value?.get(index.value)!!.dob.age *5} ",
             color = Color.White,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -201,7 +200,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
         ////////////////////////////////////////////////////////////////////////////////A
         // SIGUIENDO
         Text(
-            "${viwModel.characters.value?.get(index.value)!!.dob.age *5 - 105}",
+            "${viewModel.characters.value?.get(index.value)!!.dob.age *5 - 105}",
             color = Color.White,
             fontWeight = FontWeight.Bold,
             fontSize = 16.sp,
@@ -226,7 +225,7 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
         // BIOGRAFIA
 
         Text(
-            "${viwModel.characters.value?.get(index.value)!!.nat}📍\nedad: ${viwModel.characters.value?.get(index.value)!!.dob.age}",
+            "${viewModel.characters.value?.get(index.value)!!.nat}📍\nedad: ${viewModel.characters.value?.get(index.value)!!.dob.age}",
             color = Color.White,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.constrainAs(biografia) {
@@ -237,8 +236,8 @@ fun DetailsSc(viwModel: Screen1ViwModel, navigateBack: () -> Unit) {
             })
 
         Button(
-            onClick = { viwModel.changeStatButoonFollor(index.value)
-                viwModel.addFavorite(index.value)
+            onClick = { viewModel.changeStatButtonFollow(index.value)
+                viewModel.addFavorite(index.value)
             },
             shape = RoundedCornerShape(12.dp),
             colors = if (buttonFollowStats.value == false){ButtonDefaults.buttonColors(containerColor = Color(74, 93, 249))} else {ButtonDefaults.buttonColors(containerColor = Color.DarkGray, contentColor = Color.White)},

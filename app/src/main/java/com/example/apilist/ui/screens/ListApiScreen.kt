@@ -23,17 +23,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
 import com.example.apilist.data.network.Response.Result
 import com.example.apilist.ui.components.InstagramProfile
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 
 @Composable
-fun ApiListScreen(myViewModel: Screen1ViwModel, navController: NavController) {
+fun ListApiScreen(myViewModel: Screen1ViewModel, navController: NavController) {
     val characters: List<Result> by myViewModel.characters.observeAsState(emptyList())
     var searchQuery by remember { mutableStateOf("") }
     val showLoading: Boolean by myViewModel.loading.observeAsState(true)
 
     // Se ejecuta solo una vez al iniciar la pantalla
     LaunchedEffect(Unit) {
-        myViewModel.changeStatButoonFollorFalse()
+        myViewModel.resetButtonFollow()
         myViewModel.getCharacters()
     }
     Box(modifier = Modifier.background(Color.Black)) {
@@ -52,7 +52,7 @@ fun ApiListScreen(myViewModel: Screen1ViwModel, navController: NavController) {
             val filteredCharacters = if (searchQuery.isEmpty()) {
                 characters
             } else {
-                characters.filter { it.name.first.contains(searchQuery, ignoreCase = true) }.take(1)
+                characters.filter { it.name.first.contains(searchQuery, ignoreCase = true) }
             }
             Column {
                 SearchTopBar(query = searchQuery, onQueryChanged = { searchQuery = it })
