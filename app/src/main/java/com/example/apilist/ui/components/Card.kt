@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil.compose.rememberAsyncImagePainter
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 
 // Kotlin - Archivo: src/main/java/com/example/apilist/ui/components/Card.kt
 @Composable
@@ -38,7 +38,7 @@ fun InstagramProfile(
     profileImage: String,
     name: String,
     indice: Int,
-    viewModel: Screen1ViwModel,
+    viewModel: Screen1ViewModel,
     navController: NavController
 ) {
     // Se comprueba si el usuario ya está en la lista de favoritos
@@ -50,7 +50,7 @@ fun InstagramProfile(
             .background(Color.Black)
             .padding(10.dp)
             .clickable {
-                viewModel.setIndeDetials(indice)
+                viewModel.setIndexDetails(indice)
                 navController.navigate("pantalla11/$indice")
             },
         verticalAlignment = Alignment.CenterVertically

@@ -19,11 +19,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavController
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 import com.example.apilist.ui.components.InstagramProfile
 
 @Composable
-fun FavoritesScreen(myViewModel: Screen1ViwModel, navController: NavController) {
+fun FavoritesScreen(myViewModel: Screen1ViewModel, navController: NavController) {
     val favorites by myViewModel.favorites.observeAsState(emptyList())
 
     LaunchedEffect(Unit) {

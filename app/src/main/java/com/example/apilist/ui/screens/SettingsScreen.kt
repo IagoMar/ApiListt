@@ -21,10 +21,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.apilist.viewmodel.Screen1ViwModel
+import com.example.apilist.viewmodel.Screen1ViewModel
 
 @Composable
-fun SettingsSc(myViewModel: Screen1ViwModel) {
+fun SettingsScreen(myViewModel: Screen1ViewModel) {
     // Estado que guarda si modo oscuro está activo
     var isDarkMode by remember { mutableStateOf(false) }
 

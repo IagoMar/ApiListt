@@ -1,18 +1,18 @@
 // Archivo: app/src/main/java/com/example/apilist/viewmodel/Screen1ViwModel.kt
 package com.example.apilist.viewmodel
 
-import Repository
 import android.util.Log
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.apilist.data.database.CharacterEntity
+import com.example.apilist.data.network.Response.Repository
 import com.example.apilist.data.network.Response.Result
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-class Screen1ViwModel : ViewModel() {
+class Screen1ViewModel : ViewModel() {
 
     private val _loading = MutableLiveData(true)
     val loading = _loading
@@ -33,15 +33,15 @@ class Screen1ViwModel : ViewModel() {
 
     private val repository = Repository()
 
-    fun changeStatButoonFollor(indice: Int) {
+    fun changeStatButtonFollow(indice: Int) {
         _buttonFollow.value = !_buttonFollow.value!!
     }
 
-    fun changeStatButoonFollorFalse() {
+    fun resetButtonFollow() {
         _buttonFollow.value = false
     }
 
-    fun setIndeDetials(numberIndex: Int) {
+    fun setIndexDetails(numberIndex: Int) {
         _indexDetails.value = numberIndex
     }
 

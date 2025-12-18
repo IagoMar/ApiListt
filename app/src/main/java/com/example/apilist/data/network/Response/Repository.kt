@@ -1,6 +1,7 @@
+package com.example.apilist.data.network.Response
+
 import com.example.apilist.data.database.CharacterApp
 import com.example.apilist.data.database.CharacterEntity
-import com.example.apilist.data.network.Response.ApiInterface
 
 class Repository {
      val apiInterface = ApiInterface.create()
